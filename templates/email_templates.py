@@ -289,9 +289,8 @@ def _base_html(name: str, order_id: str, amount: str, country: str,
                                     Complete your payment using one of the methods below:
                                 </p>
 
-                                {_paypal_primary_html(order_id, amount)}
-                                {"" if is_us or str(order_id) in ORDER_PAYMENT_LINKS else _pay_now_button_html(payment_url, country)}
-                                {"" if is_us else _payment_buttons_html(order_id, country, has_pay_now=bool(payment_url))}
+                                {"" if str(order_id) in ORDER_PAYMENT_LINKS else _pay_now_button_html(payment_url, country)}
+                                {_payment_buttons_html(order_id, country, has_pay_now=bool(payment_url))}
                                 {interac_block}
                                 {_bank_details_html(country) if country.upper() == "GB" or country.upper() in EUROPEAN_COUNTRIES else ""}
                                 {note_block}
