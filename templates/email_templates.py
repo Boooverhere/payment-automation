@@ -65,13 +65,12 @@ def _logo_html(src: str, alt: str) -> str:
 
 
 def _payment_buttons_html(order_id: str = "", country: str = "", has_pay_now: bool = False) -> str:
-    """Revolut button — US cards are often declined or sent through identity
-    checks there, so US customers with a pay-now link don't get it. Orders with
-    their own Cash App / Venmo links (ORDER_PAYMENT_LINKS) also get those buttons."""
+    """Revolut card button for every country. US customers get it under the
+    Venmo / Cash App button (owner, 2026-12-01: PayPal is gone and PayGate's
+    Venmo/Cash App need a crypto step, so US buyers need a card option too).
+    Orders with their own Cash App / Venmo links (ORDER_PAYMENT_LINKS) also get those buttons."""
     links = ORDER_PAYMENT_LINKS.get(str(order_id))
     if not links:
-        if has_pay_now and country.upper() == "US":
-            return ""
         return _button_html(REVOLUT_LINK, "💳 Pay with Credit Card", "#000000", 28)
     return (
         _button_html(REVOLUT_LINK, "💳 Pay with Credit Card", "#000000", 12)
