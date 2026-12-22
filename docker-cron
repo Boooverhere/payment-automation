@@ -1,5 +1,5 @@
-# Payment Automation — runs every hour at :00
-0 * * * * root cd /app && /usr/local/bin/python3 app.py >> /proc/1/fd/1 2>/proc/1/fd/2
+# Payment Automation — runs every 5 minutes (fallback if the order webhook misses an order)
+*/5 * * * * root cd /app && /usr/local/bin/python3 app.py >> /proc/1/fd/1 2>/proc/1/fd/2
 
 # Abandoned checkout checker — runs every hour at :30
 30 * * * * root cd /app && /usr/local/bin/python3 check_abandoned.py >> /proc/1/fd/1 2>/proc/1/fd/2

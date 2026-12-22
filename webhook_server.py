@@ -101,6 +101,7 @@ def order_webhook():
             plan=order["plan"],
             order_id=order_id,
             country=order["country"],
+            payment_url=order["payment_url"],
         )
 
         success = send_email(email, content["subject"], content["body"])
